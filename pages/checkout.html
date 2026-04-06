@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - TechGadget Store</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/mobile.css" media="(max-width: 768px)">
+    <link rel="stylesheet" href="../css/desktop.css" media="(min-width: 1024px)">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html">TechGadget</a>
+            </div>
+            <nav class="nav">
+                <button class="nav-toggle">☰</button>
+                <ul class="nav-menu">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="checkout-progress">
+                <div class="progress-step active" data-step="1">
+                    <span class="step-number">1</span>
+                    <span class="step-label">Shipping</span>
+                </div>
+                <div class="progress-step" data-step="2">
+                    <span class="step-number">2</span>
+                    <span class="step-label">Payment</span>
+                </div>
+                <div class="progress-step" data-step="3">
+                    <span class="step-number">3</span>
+                    <span class="step-label">Confirmation</span>
+                </div>
+            </div>
+
+            <div class="checkout-layout">
+                <div class="checkout-form">
+                    <!-- Step 1: Shipping Information -->
+                    <div class="checkout-step active" id="step-1">
+                        <h2>Shipping Information</h2>
+                        
+                        <div class="form-section">
+                            <h3>Contact Information</h3>
+                            <div class="form-row">
+                                <input type="email" id="email" placeholder="Email address" class="touch-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Shipping Address</h3>
+                            <div class="form-row">
+                                <input type="text" id="first-name" placeholder="First name" class="touch-input" required>
+                                <input type="text" id="last-name" placeholder="Last name" class="touch-input" required>
+                            </div>
+                            <div class="form-row">
+                                <input type="text" id="address" placeholder="Address" class="touch-input" required>
+                            </div>
+                            <div class="form-row">
+                                <input type="text" id="city" placeholder="City" class="touch-input" required>
+                                <select id="state" class="touch-input" required>
+                                    <option value="">State</option>
+                                    <!-- States will be populated by JavaScript -->
+                                </select>
+                                <input type="text" id="zipcode" placeholder="ZIP code" class="touch-input" required>
+                            </div>
+                        </div>
+
+                        <div class="form-section">
+                            <h3>Shipping Method</h3>
+                            <div class="shipping-options">
+                                <label class="shipping-option">
+                                    <input type="radio" name="shipping" value="standard" checked>
+                                    <span class="option-label">
+                                        <strong>Standard Shipping</strong>
+                                        <span>Free (5-7 business days)</span>
+                                    </span>
+                                </label>
+                                <label class="shipping-option">
+                                    <input type="radio" name="shipping" value="express">
+                                    <span class="option-label">
+                                        <strong>Express Shipping</strong>
+                                        <span>$9.99 (2-3 business days)</span>
+                                    </span>
+                                </label>
+                                <label class="shipping-option">
+                                    <input type="radio" name="shipping" value="overnight">
+                                    <span class="option-label">
+                                        <strong>Overnight Shipping</strong>
+                                        <span>$19.99 (Next business day)</span>
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <button class="touch-button primary" id="continue-to-payment">
+                            Continue to Payment
+                        </button>
+                    </div>
+
+                    <!-- Step 2: Payment Information -->
+                    <div class="checkout-step" id="step-2">
+                        <h2>Payment Information</h2>
+                        
+                        <div class="payment-methods">
+                            <div class="payment-method-tabs">
+                                <button class="payment-tab active" data-method="card">Credit Card</button>
+                                <button class="payment-tab" data-method="paypal">PayPal</button>
+                                <button class="payment-tab" data-method="applepay">Apple Pay</button>
+                            </div>
+
+                            <div class="payment-content active" id="card-payment">
+                                <div class="form-row">
+                                    <input type="text" id="card-number" placeholder="Card number" class="touch-input" required>
+                                </div>
+                                <div class="form-row">
+                                    <input type="text" id="card-name" placeholder="Name on card" class="touch-input" required>
+                                </div>
+                                <div class="form-row">
+                                    <input type="text" id="expiry-date" placeholder="MM/YY" class="touch-input" required>
+                                    <input type="text" id="cvv" placeholder="CVV" class="touch-input" required>
+                                </div>
+                            </div>
+
+                            <div class="payment-content" id="paypal-payment">
+                                <p>You will be redirected to PayPal to complete your payment.</p>
+                                <button class="touch-button primary" id="paypal-redirect">
+                                    Continue with PayPal
+                                </button>
+                            </div>
+
+                            <div class="payment-content" id="applepay-payment">
+                                <p>Pay securely with Apple Pay.</p>
+                                <button class="touch-button primary apple-pay-btn" id="apple-pay-button">
+                                    Pay with Apple Pay
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="checkout-actions">
+                            <button class="touch-button secondary" id="back-to-shipping">
+                                Back to Shipping
+                            </button>
+                            <button class="touch-button primary" id="place-order">
+                                Place Order
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Order Confirmation -->
+                    <div class="checkout-step" id="step-3">
+                        <div class="order-confirmation">
+                            <div class="confirmation-icon">✅</div>
+                            <h2>Order Confirmed!</h2>
+                            <p class="order-number">Order #: <span id="order-id">TECH-123456</span></p>
+                            <p>Thank you for your purchase. A confirmation email has been sent to your email address.</p>
+                            
+                            <div class="order-summary-mini">
+                                <h3>Order Summary</h3>
+                                <div id="confirmation-items">
+                                    <!-- Order items will be populated -->
+                                </div>
+                                <div class="summary-total">
+                                    <strong>Total: <span id="confirmation-total">$0.00</span></strong>
+                                </div>
+                            </div>
+
+                            <div class="confirmation-actions">
+                                <a href="../index.html" class="touch-button primary">Continue Shopping</a>
+                                <a href="#" class="touch-button secondary">Track Your Order</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="order-summary">
+                    <h3>Order Summary</h3>
+                    <div class="order-items" id="checkout-items">
+                        <!-- Order items will be populated -->
+                    </div>
+                    <div class="order-totals">
+                        <div class="total-line">
+                            <span>Subtotal:</span>
+                            <span id="checkout-subtotal">$0.00</span>
+                        </div>
+                        <div class="total-line">
+                            <span>Shipping:</span>
+                            <span id="checkout-shipping">$0.00</span>
+                        </div>
+                        <div class="total-line">
+                            <span>Tax:</span>
+                            <span id="checkout-tax">$0.00</span>
+                        </div>
+                        <div class="total-line grand-total">
+                            <span>Total:</span>
+                            <span id="checkout-total">$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/checkout.js"></script>
+</body>
+</html>

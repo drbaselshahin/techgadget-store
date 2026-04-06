@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product Details - TechGadget Store</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/mobile.css" media="(max-width: 768px)">
+    <link rel="stylesheet" href="../css/desktop.css" media="(min-width: 1024px)">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html">TechGadget</a>
+            </div>
+            <nav class="nav">
+                <button class="nav-toggle">☰</button>
+                <ul class="nav-menu">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <nav class="breadcrumb">
+                <a href="../index.html">Home</a> &gt;
+                <a href="products.html">Products</a> &gt;
+                <span id="product-category">Category</span> &gt;
+                <span id="product-name">Product Name</span>
+            </nav>
+
+            <div class="product-detail">
+                <div class="product-gallery">
+                    <div class="main-image">
+                        <img id="main-product-image" src="" alt="Product Image" class="product-detail-image">
+                    </div>
+                    <div class="thumbnail-gallery">
+                        <!-- Thumbnails will be loaded by JavaScript -->
+                    </div>
+                </div>
+
+                <div class="product-info">
+                    <h1 id="detail-product-name">Product Name</h1>
+                    <div class="product-rating">
+                        <span class="stars">★★★★☆</span>
+                        <span class="review-count">(128 reviews)</span>
+                    </div>
+                    <div class="product-price">
+                        <span class="current-price" id="detail-price">$299.99</span>
+                        <span class="original-price" id="original-price">$399.99</span>
+                        <span class="discount" id="discount">25% OFF</span>
+                    </div>
+                    <div class="product-description">
+                        <p id="product-description">Product description will be loaded here...</p>
+                    </div>
+
+                    <div class="product-options">
+                        <div class="option-group">
+                            <label>Color:</label>
+                            <div class="color-options">
+                                <button class="color-option active" data-color="black">Black</button>
+                                <button class="color-option" data-color="white">White</button>
+                                <button class="color-option" data-color="blue">Blue</button>
+                            </div>
+                        </div>
+                        <div class="option-group">
+                            <label>Storage:</label>
+                            <div class="storage-options">
+                                <button class="storage-option active" data-storage="64gb">64GB</button>
+                                <button class="storage-option" data-storage="128gb">128GB</button>
+                                <button class="storage-option" data-storage="256gb">256GB</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="purchase-actions">
+                        <div class="quantity-selector">
+                            <button class="quantity-btn" id="decrease-qty">-</button>
+                            <input type="number" id="quantity" value="1" min="1" max="10" class="touch-input">
+                            <button class="quantity-btn" id="increase-qty">+</button>
+                        </div>
+                        <button class="touch-button primary add-to-cart-btn" id="add-to-cart-detail">
+                            Add to Cart
+                        </button>
+                        <button class="touch-button secondary" id="buy-now">
+                            Buy Now
+                        </button>
+                        <button class="wishlist-btn" id="add-to-wishlist">❤️</button>
+                    </div>
+
+                    <div class="product-features">
+                        <div class="feature">
+                            <span class="feature-icon">🚚</span>
+                            <span>Free shipping on orders over $50</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">↩️</span>
+                            <span>30-day return policy</span>
+                        </div>
+                        <div class="feature">
+                            <span class="feature-icon">🔒</span>
+                            <span>2-year warranty included</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-tabs">
+                <div class="tab-headers">
+                    <button class="tab-header active" data-tab="description">Description</button>
+                    <button class="tab-header" data-tab="specifications">Specifications</button>
+                    <button class="tab-header" data-tab="reviews">Reviews</button>
+                    <button class="tab-header" data-tab="shipping">Shipping</button>
+                </div>
+                <div class="tab-content">
+                    <div class="tab-pane active" id="description-tab">
+                        <h3>Detailed Description</h3>
+                        <p id="detailed-description">Full product description...</p>
+                    </div>
+                    <div class="tab-pane" id="specifications-tab">
+                        <h3>Technical Specifications</h3>
+                        <table class="specs-table">
+                            <tbody id="specs-content">
+                                <!-- Specifications loaded by JavaScript -->
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="tab-pane" id="reviews-tab">
+                        <h3>Customer Reviews</h3>
+                        <div class="reviews-container" id="reviews-container">
+                            <!-- Reviews loaded by JavaScript -->
+                        </div>
+                    </div>
+                    <div class="tab-pane" id="shipping-tab">
+                        <h3>Shipping Information</h3>
+                        <p>Free standard shipping on orders over $50. Express shipping available.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/product-detail.js"></script>
+</body>
+</html>

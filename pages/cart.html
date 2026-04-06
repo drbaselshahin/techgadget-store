@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - TechGadget Store</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/mobile.css" media="(max-width: 768px)">
+    <link rel="stylesheet" href="../css/desktop.css" media="(min-width: 1024px)">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html">TechGadget</a>
+            </div>
+            <nav class="nav">
+                <button class="nav-toggle">☰</button>
+                <ul class="nav-menu">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="cart.html" class="active">Cart (<span id="cart-count">0</span>)</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <h1>Shopping Cart</h1>
+            
+            <div class="cart-layout">
+                <div class="cart-items" id="cart-items">
+                    <div class="empty-cart" id="empty-cart">
+                        <h2>Your cart is empty</h2>
+                        <p>Continue shopping to add items to your cart.</p>
+                        <a href="products.html" class="touch-button primary">Shop Now</a>
+                    </div>
+                    <!-- Cart items will be loaded by JavaScript -->
+                </div>
+
+                <div class="cart-summary">
+                    <div class="summary-card">
+                        <h3>Order Summary</h3>
+                        <div class="summary-line">
+                            <span>Subtotal:</span>
+                            <span id="subtotal">$0.00</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Shipping:</span>
+                            <span id="shipping-cost">$0.00</span>
+                        </div>
+                        <div class="summary-line">
+                            <span>Tax:</span>
+                            <span id="tax-amount">$0.00</span>
+                        </div>
+                        <div class="summary-line total">
+                            <span>Total:</span>
+                            <span id="total-cost">$0.00</span>
+                        </div>
+                        
+                        <div class="promo-code">
+                            <input type="text" id="promo-code" placeholder="Enter promo code" class="touch-input">
+                            <button class="touch-button secondary" id="apply-promo">Apply</button>
+                        </div>
+                        
+                        <button class="touch-button primary checkout-btn" id="proceed-checkout">
+                            Proceed to Checkout
+                        </button>
+                        
+                        <div class="security-features">
+                            <div class="security-item">🔒 Secure checkout</div>
+                            <div class="security-item">💰 Money-back guarantee</div>
+                            <div class="security-item">🚚 Free shipping over $50</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recently-viewed">
+                <h2>Recently Viewed</h2>
+                <div class="product-grid mini-grid" id="recently-viewed">
+                    <!-- Recently viewed products -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/cart.js"></script>
+</body>
+</html>

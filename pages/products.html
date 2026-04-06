@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products - TechGadget Store</title>
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/mobile.css" media="(max-width: 768px)">
+    <link rel="stylesheet" href="../css/desktop.css" media="(min-width: 1024px)">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <a href="../index.html">TechGadget</a>
+            </div>
+            <nav class="nav">
+                <button class="nav-toggle">☰</button>
+                <ul class="nav-menu">
+                    <li><a href="../index.html">Home</a></li>
+                    <li><a href="products.html" class="active">Products</a></li>
+                    <li><a href="#">Categories</a></li>
+                    <li><a href="cart.html">Cart (<span id="cart-count">0</span>)</a></li>
+                    <li><a href="login.html">Login</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="main">
+        <div class="container">
+            <div class="page-header">
+                <h1>All Products</h1>
+                <div class="filter-controls">
+                    <select id="category-filter" class="touch-input">
+                        <option value="">All Categories</option>
+                        <option value="smartphones">Smartphones</option>
+                        <option value="laptops">Laptops</option>
+                        <option value="accessories">Accessories</option>
+                    </select>
+                    <select id="sort-by" class="touch-input">
+                        <option value="name">Sort by Name</option>
+                        <option value="price-low">Price: Low to High</option>
+                        <option value="price-high">Price: High to Low</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="products-container">
+                <aside class="filters-sidebar" id="filters-sidebar">
+                    <h3>Filters</h3>
+                    <div class="filter-group">
+                        <h4>Price Range</h4>
+                        <input type="range" id="price-range" min="0" max="1000" value="1000" class="touch-slider">
+                        <div class="price-display">Up to $<span id="max-price">1000</span></div>
+                    </div>
+                    <div class="filter-group">
+                        <h4>Brand</h4>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="brand" value="apple"> Apple
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="brand" value="samsung"> Samsung
+                        </label>
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="brand" value="sony"> Sony
+                        </label>
+                    </div>
+                    <button class="touch-button secondary" id="apply-filters">Apply Filters</button>
+                </aside>
+
+                <div class="products-content">
+                    <div class="product-grid" id="product-grid">
+                        <!-- Products loaded by JavaScript -->
+                    </div>
+                    <div class="pagination">
+                        <button class="pagination-btn" id="prev-page">Previous</button>
+                        <span class="page-info">Page <span id="current-page">1</span> of <span id="total-pages">3</span></span>
+                        <button class="pagination-btn" id="next-page">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="../js/main.js"></script>
+    <script src="../js/product-grid.js"></script>
+    <script src="../js/products-page.js"></script>
+</body>
+</html>
